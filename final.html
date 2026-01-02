@@ -1,0 +1,686 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Code - Coming Soon</title>
+  <meta name="description"
+    content="Master prompting, taste-based iteration, and deployment. The new standard for building with AI.">
+  <meta property="og:title" content="Vibe Code - Coming Soon">
+  <meta property="og:description"
+    content="Master prompting, taste-based iteration, and deployment. The new standard for building with AI.">
+  <meta property="og:image" content="https://example.com/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #e5e5e5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.delay-100 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal.delay-200 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal.delay-300 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal.delay-400 {
+      transition-delay: 0.4s;
+    }
+
+    .magnetic-wrap {
+      display: inline-block;
+      position: relative;
+      z-index: 10;
+    }
+
+    .magnetic-area {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      z-index: 10;
+    }
+
+    .magnetic-content {
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, #a3a3a3 50%, #525252 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 30px #171717 inset !important;
+      -webkit-text-fill-color: white !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #444;
+    }
+
+    ::selection {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .card-shine:hover::before {
+      left: 100%;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s infinite;
+      color: #10b981;
+    }
+
+    @keyframes blink {
+
+      0%,
+      50% {
+        opacity: 1;
+      }
+
+      51%,
+      100% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen flex flex-col">
+  <div class="fixed inset-0 bg-noise pointer-events-none z-0"></div>
+  <div
+    class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gradient-to-b from-neutral-800/15 to-transparent blur-3xl pointer-events-none z-0">
+  </div>
+  <div class="fixed bottom-0 right-0 w-96 h-96 bg-emerald-900/5 blur-3xl rounded-full pointer-events-none z-0"></div>
+
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-xl border-b border-white/5 bg-black/60">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top"
+        class="text-sm font-medium tracking-tighter text-white flex items-center gap-2.5 hover:opacity-80 transition-opacity duration-300 group">
+        <div
+          class="w-4 h-4 bg-white rounded-full transition-all duration-500 group-hover:bg-emerald-400 group-hover:shadow-lg group-hover:shadow-emerald-500/30">
+        </div>
+        learnhowtovibecode
+      </a>
+      <div class="hidden md:flex items-center gap-10 text-xs font-medium text-neutral-500 tracking-wide">
+        <a href="#philosophy" class="hover:text-white transition-colors duration-300 relative group">
+          MANIFESTO
+          <span
+            class="absolute -bottom-1 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#preview" class="hover:text-white transition-colors duration-300 relative group">
+          PREVIEW
+          <span
+            class="absolute -bottom-1 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#testimonials" class="hover:text-white transition-colors duration-300 relative group">
+          FEEDBACK
+          <span
+            class="absolute -bottom-1 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+      <a href="#waitlist" class="magnetic-wrap group">
+        <div class="magnetic-area"></div>
+        <div
+          class="magnetic-content px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900/80 text-xs text-white font-medium hover:bg-neutral-800 hover:border-neutral-700 transition-all duration-300 backdrop-blur-sm flex items-center gap-2">
+          <span>Join Waitlist</span>
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 relative pulse-ring text-emerald-500"></div>
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <div id="top"></div>
+
+  <header class="relative pt-44 pb-28 px-6 z-10 flex flex-col items-center text-center">
+    <div
+      class="reveal mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs text-neutral-400">
+      <iconify-icon icon="lucide:sparkles" class="text-emerald-400"
+        style="stroke-width:1.5; font-size: 12px;"></iconify-icon>
+      <span class="tracking-wide">Launching Q3 2026</span>
+    </div>
+
+    <h1
+      class="reveal delay-100 text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white mb-6 max-w-4xl leading-tight">
+      The new standard for
+      <span class="gradient-text">building with AI.</span>
+    </h1>
+
+    <p class="reveal delay-200 text-base md:text-lg text-neutral-400 max-w-lg mx-auto leading-relaxed mb-10 font-light">
+      Master prompting, taste-based iteration, and deployment — so your AI-built apps feel intentional, fast, and
+      premium.
+    </p>
+
+    <div class="reveal delay-300 w-full max-w-md mx-auto">
+      <form id="hero-form" class="flex flex-col sm:flex-row items-center gap-2">
+        <div class="relative w-full group">
+          <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+            <iconify-icon icon="lucide:mail"
+              class="text-neutral-600 transition-colors duration-300 group-focus-within:text-neutral-400"
+              style="stroke-width:1.5; font-size: 16px;"></iconify-icon>
+          </div>
+          <label for="email-hero" class="sr-only">Email address</label>
+          <input id="email-hero" type="email" placeholder="you@company.com"
+            class="w-full bg-neutral-900/80 border border-neutral-800 rounded-full py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-neutral-600 focus:bg-neutral-900 transition-all duration-300"
+            required="">
+        </div>
+        <button type="submit" class="magnetic-wrap w-full sm:w-auto shrink-0">
+          <div class="magnetic-area"></div>
+          <div
+            class="magnetic-content w-full bg-white text-black px-6 py-3.5 rounded-full text-sm font-medium hover:bg-neutral-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-white/10">
+            <span>Notify Me</span>
+            <iconify-icon icon="lucide:arrow-right" style="stroke-width:1.5;"></iconify-icon>
+          </div>
+        </button>
+      </form>
+      <p class="mt-5 text-xs text-neutral-600 flex items-center justify-center gap-2">
+        <span class="flex -space-x-2">
+          <span
+            class="w-5 h-5 rounded-full bg-neutral-800 border-2 border-neutral-900 flex items-center justify-center text-xs text-white">J</span>
+          <span
+            class="w-5 h-5 rounded-full bg-neutral-700 border-2 border-neutral-900 flex items-center justify-center text-xs text-white">S</span>
+          <span
+            class="w-5 h-5 rounded-full bg-neutral-600 border-2 border-neutral-900 flex items-center justify-center text-xs text-white">+</span>
+        </span>
+        Join 2,400+ builders on the waitlist
+      </p>
+    </div>
+
+    <div class="reveal delay-400 mt-20 flex flex-col items-center gap-2 text-neutral-600">
+      <span class="text-xs tracking-widest uppercase">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-neutral-600 to-transparent"></div>
+    </div>
+  </header>
+
+  <section id="philosophy" class="py-28 px-6 max-w-6xl mx-auto z-10 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+      <div class="reveal">
+        <span class="text-xs text-emerald-400 tracking-widest uppercase font-medium mb-4 block">Our Philosophy</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-white mb-6 leading-tight">
+          Documentation,<br>
+          <span class="text-neutral-500">not just videos.</span>
+        </h2>
+        <div class="space-y-5 text-neutral-400 leading-relaxed text-sm font-light">
+          <p>Most courses are hours of unedited video you'll never finish. We're building a living, searchable
+            documentation for the AI era.</p>
+          <p>When we launch, you'll get instant access to the exact workflows used to build premium software with speed
+            and intention.</p>
+        </div>
+        <div class="mt-10 flex items-center gap-8">
+          <div class="flex flex-col gap-1">
+            <span class="text-3xl font-medium text-white">200+</span>
+            <span class="text-xs text-neutral-600 uppercase tracking-widest">Pages</span>
+          </div>
+          <div class="w-px h-12 bg-neutral-800"></div>
+          <div class="flex flex-col gap-1">
+            <span class="text-3xl font-medium text-white">100%</span>
+            <span class="text-xs text-neutral-600 uppercase tracking-widest">Text Based</span>
+          </div>
+          <div class="w-px h-12 bg-neutral-800"></div>
+          <div class="flex flex-col gap-1">
+            <span class="text-3xl font-medium text-white">Q3</span>
+            <span class="text-xs text-neutral-600 uppercase tracking-widest">2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-200 relative group cursor-default float-animation">
+        <div
+          class="absolute -inset-4 bg-gradient-to-r from-emerald-500/5 via-blue-500/5 to-purple-500/5 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000">
+        </div>
+        <div
+          class="relative bg-neutral-900/60 border border-white/5 rounded-2xl p-6 md:p-8 backdrop-blur-sm overflow-hidden">
+          <div class="flex items-center justify-between mb-5 border-b border-white/5 pb-4">
+            <div class="flex items-center gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-neutral-800 hover:bg-red-500/50 transition-colors"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-neutral-800 hover:bg-yellow-500/50 transition-colors"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-neutral-800 hover:bg-green-500/50 transition-colors"></div>
+            </div>
+            <div class="text-xs text-neutral-700 font-mono tracking-wider">config.ts</div>
+          </div>
+          <div class="space-y-2.5 font-mono text-xs md:text-sm">
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">1</span>
+              <span><span class="text-purple-400">const</span> <span class="text-blue-400">vibeCode</span> <span
+                  class="text-neutral-600">=</span> <span class="text-yellow-300">await</span> <span
+                  class="text-emerald-400">init</span><span class="text-neutral-400">({</span></span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">2</span>
+              <span class="pl-4 text-neutral-500">status: <span class="text-green-400">'coming_soon'</span>,</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">3</span>
+              <span class="pl-4 text-neutral-500">modules: <span class="text-orange-400">[</span></span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">4</span>
+              <span class="pl-8 text-green-400">'prompting'</span><span class="text-neutral-600">,</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">5</span>
+              <span class="pl-8 text-green-400">'taste'</span><span class="text-neutral-600">,</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">6</span>
+              <span class="pl-8 text-green-400">'deploy'</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">7</span>
+              <span class="pl-4 text-orange-400">]</span><span class="text-neutral-600">,</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">8</span>
+              <span class="pl-4 text-neutral-500">earlyAccess: <span class="text-blue-400">true</span></span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-neutral-700 select-none">9</span>
+              <span class="text-neutral-400">})</span><span class="typing-cursor"></span>
+            </div>
+          </div>
+          <p class="mt-5 pt-4 border-t border-white/5 text-xs text-neutral-600 italic">Opinionated defaults over endless
+            configuration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-neutral-800/50 to-transparent"></div>
+
+  <section id="preview" class="py-28 px-6 max-w-6xl mx-auto z-10">
+    <div class="mb-14 text-center">
+      <span class="text-xs text-emerald-400 tracking-widest uppercase font-medium mb-4 block">Curriculum</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-white mb-4">What's inside</h2>
+      <p class="text-neutral-500 text-sm max-w-md mx-auto">Three opinionated modules based on real production workflows.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+      <div
+        class="reveal card-shine group p-7 rounded-2xl bg-neutral-900/40 border border-white/5 hover:border-white/10 hover:bg-neutral-900/60 transition-all duration-500 relative">
+        <div class="flex items-center justify-between mb-5">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform duration-500">
+            <iconify-icon icon="lucide:message-square-text" class="w-5 h-5" style="stroke-width:1.5;"></iconify-icon>
+          </div>
+          <span class="text-xs text-neutral-700 font-mono">01</span>
+        </div>
+        <h4 class="text-base font-medium text-white mb-2 tracking-tight">The Prompt Framework</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">A repeatable structure that turns vague ideas into
+          predictable results.</p>
+        <div class="mt-5 pt-4 border-t border-white/5">
+          <span class="text-xs text-neutral-600 uppercase tracking-wider">12 Chapters</span>
+        </div>
+      </div>
+
+      <div
+        class="reveal delay-100 card-shine group p-7 rounded-2xl bg-neutral-900/40 border border-white/5 hover:border-white/10 hover:bg-neutral-900/60 transition-all duration-500 relative">
+        <div class="flex items-center justify-between mb-5">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform duration-500">
+            <iconify-icon icon="lucide:eye" class="w-5 h-5" style="stroke-width:1.5;"></iconify-icon>
+          </div>
+          <span class="text-xs text-neutral-700 font-mono">02</span>
+        </div>
+        <h4 class="text-base font-medium text-white mb-2 tracking-tight">Iteration &amp; Taste</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">How to request precise tweaks: spacing, rhythm, and motion —
+          training your eye while you build.</p>
+        <div class="mt-5 pt-4 border-t border-white/5">
+          <span class="text-xs text-neutral-600 uppercase tracking-wider">18 Chapters</span>
+        </div>
+      </div>
+
+      <div
+        class="reveal delay-200 card-shine group p-7 rounded-2xl bg-neutral-900/40 border border-white/5 hover:border-white/10 hover:bg-neutral-900/60 transition-all duration-500 relative">
+        <div class="flex items-center justify-between mb-5">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform duration-500">
+            <iconify-icon icon="lucide:rocket" class="w-5 h-5" style="stroke-width:1.5;"></iconify-icon>
+          </div>
+          <span class="text-xs text-neutral-700 font-mono">03</span>
+        </div>
+        <h4 class="text-base font-medium text-white mb-2 tracking-tight">Production Ready</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">Moving beyond localhost. Environment setup, domain
+          management, and shipping to the world.</p>
+        <div class="mt-5 pt-4 border-t border-white/5">
+          <span class="text-xs text-neutral-600 uppercase tracking-wider">8 Chapters</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="py-28 px-6 max-w-6xl mx-auto z-10">
+    <div class="mb-6">
+      <span class="text-xs text-emerald-400 tracking-widest uppercase font-medium block">Beta Access</span>
+    </div>
+    <div class="mb-14 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-white mb-3">What early readers say</h2>
+        <p class="text-sm text-neutral-500">Used by frontend engineers, design engineers, and indie builders shipping
+          real products.</p>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-neutral-900/50 border border-white/5">
+        <div class="flex items-center gap-0.5">
+          <iconify-icon icon="lucide:star" class="w-3.5 h-3.5 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3.5 h-3.5 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3.5 h-3.5 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3.5 h-3.5 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3.5 h-3.5 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+        </div>
+        <span class="text-xs text-neutral-500">5.0 average from beta cohort</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div
+        class="reveal card-shine group p-6 rounded-2xl bg-neutral-900/30 border border-white/5 hover:border-white/10 transition-all duration-500">
+        <div class="flex items-center gap-1 mb-4">
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+        </div>
+        <p class="text-sm text-neutral-300 leading-relaxed mb-6 font-light">"My apps went from functional to feeling
+          <span class="text-white font-medium">premium</span> — spacing, motion, and interactions finally made sense.
+          The section on micro-interactions changed how I communicate with AI."
+        </p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500/30 to-emerald-500/10 flex items-center justify-center text-white text-xs font-medium border border-emerald-500/20">
+            JK</div>
+          <div>
+            <p class="text-sm font-medium text-white">James Kim</p>
+            <p class="text-xs text-neutral-600">Frontend Developer</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="reveal delay-100 card-shine group p-6 rounded-2xl bg-neutral-900/30 border border-white/5 hover:border-white/10 transition-all duration-500">
+        <div class="flex items-center gap-1 mb-4">
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+          <iconify-icon icon="lucide:star" class="w-3 h-3 text-yellow-500" style="fill:#eab308;"></iconify-icon>
+        </div>
+        <p class="text-sm text-neutral-300 leading-relaxed mb-6 font-light">"Finally, someone is teaching the <span
+            class="text-white font-medium">'taste' part</span> of AI coding. I was building fast before, but now I'm
+          building <em>good</em> stuff."</p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500/30 to-purple-500/10 flex items-center justify-center text-white text-xs font-medium border border-purple-500/20">
+            SR</div>
+          <div>
+            <p class="text-sm font-medium text-white">Sarah Rodriguez</p>
+            <p class="text-xs text-neutral-600">Design Engineer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="py-32 px-6 text-center relative overflow-hidden">
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-900/10 blur-3xl rounded-full pointer-events-none">
+    </div>
+    <div class="relative z-10 max-w-xl mx-auto">
+      <div
+        class="bg-neutral-900/50 backdrop-blur-2xl border border-white/5 p-8 md:p-12 rounded-3xl shadow-2xl shadow-black/50">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 mb-6 uppercase tracking-widest font-medium">
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+          Early Access Open
+        </div>
+        <h2 class="reveal text-3xl md:text-4xl font-medium tracking-tight text-white mb-3">Don't miss the launch</h2>
+        <p class="reveal delay-100 text-neutral-500 mb-8 leading-relaxed font-light text-sm">Be first in line. One email
+          on launch day with exclusive early-bird pricing.</p>
+        <div class="reveal delay-200">
+          <form id="waitlist-form" class="flex flex-col sm:flex-row items-center gap-2">
+            <label for="email-waitlist" class="sr-only">Email address</label>
+            <input id="email-waitlist" type="email" placeholder="you@company.com"
+              class="w-full bg-black/60 border border-neutral-800 rounded-full py-3.5 px-5 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-neutral-600 transition-all duration-300"
+              required="">
+            <button type="submit"
+              class="w-full sm:w-auto bg-white text-black px-8 py-3.5 rounded-full text-sm font-medium hover:bg-neutral-100 transition-all duration-300 whitespace-nowrap shadow-lg shadow-white/10">Get
+              Access</button>
+          </form>
+          <p class="mt-4 text-xs text-neutral-600">Not a beginner coding course. Built for people already shipping.</p>
+          <p class="mt-2 text-xs text-neutral-700">No spam. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 px-6 border-t border-white/5 bg-neutral-950">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <a href="#top"
+        class="flex items-center gap-2 text-white font-medium tracking-tighter hover:opacity-80 transition-opacity duration-300 group text-sm">
+        <div class="w-3 h-3 bg-neutral-700 rounded-full transition-all duration-500 group-hover:bg-emerald-400"></div>
+        learnhowtovibecode
+      </a>
+      <div class="flex items-center gap-5 text-xs text-neutral-600">
+        <span>© 2026 Varma — A Parithosh Varma project</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 bg-emerald-500 text-black text-sm font-medium rounded-full opacity-0 pointer-events-none transition-all duration-500 transform translate-y-4 z-50 flex items-center gap-2 shadow-lg shadow-emerald-500/30">
+    <iconify-icon icon="lucide:check-circle" style="stroke-width:1.5;"></iconify-icon>
+    <span>You're on the list!</span>
+  </div>
+
+  <script>
+    (function () {
+      const NAV_OFFSET = 80;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - NAV_OFFSET, behavior: 'smooth' });
+      }, { passive: false });
+    })();
+
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+    })();
+
+    (function () {
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      document.querySelectorAll('.magnetic-wrap').forEach((wrap) => {
+        const content = wrap.querySelector('.magnetic-content');
+        if (!content) return;
+        wrap.addEventListener('mousemove', (e) => {
+          const rect = wrap.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          content.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px) scale(1.02)`;
+        });
+        wrap.addEventListener('mouseleave', () => {
+          content.style.transform = 'translate(0, 0) scale(1)';
+        });
+      });
+    })();
+
+    (function () {
+      const toast = document.getElementById('toast');
+      const showToast = () => {
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+      };
+      document.querySelectorAll('#hero-form, #waitlist-form').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input[type="email"]');
+          const button = form.querySelector('button[type="submit"]');
+
+          if (input && input.value) {
+            const email = input.value;
+            const originalText = button.innerHTML;
+
+            try {
+              button.disabled = true;
+              button.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon>';
+
+              const response = await fetch('/api/subscribe', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email }),
+              });
+
+              if (response.ok) {
+                input.value = '';
+                showToast();
+              } else {
+                console.error('Subscription failed');
+                alert('Something went wrong. Please try again.');
+              }
+            } catch (error) {
+              console.error('Error:', error);
+              alert('Could not connect to the server. Please ensure the backend is running.');
+            } finally {
+              button.disabled = false;
+              button.innerHTML = originalText;
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
